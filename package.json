@@ -1,0 +1,24 @@
+{
+  "name": "node",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node index.js",
+    "kill:ports": "lsof -ti :9092 | xargs kill -9 || true && lsof -ti :3000 | xargs kill -9 || true",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "docker:restart": "npm run kill:ports && npm run docker:down && npm run docker:up",
+    "kill:3000": "lsof -ti :3000 | xargs kill -9 || true"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "body-parser": "^2.2.2",
+    "express": "^5.2.1",
+    "kafkajs": "^2.2.4"
+  }
+}
